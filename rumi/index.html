@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumi Reading Group | San Francisco</title>
+    <link rel="shortcut icon" href="/images/d.ico">
+    <link rel="stylesheet" href="/static/css/main.84f0df28.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .rumi-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--color-surface) 0%, color-mix(in srgb, var(--color-primary) 5%, var(--color-surface)) 100%);
+        }
+
+        .rumi-page a {
+            color: #89a8c9;
+        }
+
+        .rumi-page a:hover {
+            color: #a8c1dc;
+        }
+
+        .rumi-container {
+            max-width: 62rem;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .rumi-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .rumi-title {
+            font-family: 'STIX Two Text', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--color-on-surface);
+            margin-bottom: 1rem;
+        }
+
+        .rumi-subtitle {
+            font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+            color: var(--color-primary);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .rumi-intro {
+            font-size: clamp(1rem, 1.1vw, 1.125rem);
+            line-height: 1.8;
+            color: var(--color-on-surface-secondary);
+            max-width: 720px;
+            margin: 0 auto 3rem;
+        }
+
+        .reading-group-section {
+            background: var(--color-surface-elevated);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-family: 'STIX Two Text', serif;
+            font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+            font-weight: 600;
+            color: var(--color-on-surface);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .reading-group-content {
+            font-size: clamp(1rem, 1.1vw, 1.0625rem);
+            line-height: 1.8;
+            color: var(--color-on-surface-secondary);
+        }
+
+        .reading-group-content p {
+            margin-bottom: 1.25rem;
+        }
+
+        .reading-group-content strong {
+            color: var(--color-on-surface);
+            font-weight: 600;
+        }
+
+        .reading-group-details {
+            background: var(--color-surface);
+            border-left: 4px solid var(--color-primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .reading-group-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .reading-group-details li {
+            padding: 0.5rem 0;
+            color: var(--color-on-surface-secondary);
+        }
+
+        .reading-group-details li strong {
+            color: var(--color-primary);
+            display: inline-block;
+            min-width: 145px;
+        }
+
+        .curriculum-section {
+            margin-bottom: 3rem;
+        }
+
+        .week-card {
+            background: var(--color-surface-elevated);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .week-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .week-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .week-title {
+            font-family: 'STIX Two Text', serif;
+            font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+            font-weight: 600;
+            color: var(--color-primary);
+            margin: 0;
+        }
+
+        .week-date {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-on-surface-secondary);
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .week-content {
+            color: var(--color-on-surface-secondary);
+            line-height: 1.7;
+        }
+
+        .reading-type {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-on-surface);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reading-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0.5rem 0;
+        }
+
+        .reading-list li {
+            padding: 0.25rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .reading-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .poem-section-note {
+            color: var(--color-on-surface-secondary);
+            font-size: 0.9375rem;
+            opacity: 0.9;
+        }
+
+        .discussion-questions {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .discussion-questions ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .discussion-questions li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-style: italic;
+            color: var(--color-on-surface-secondary);
+        }
+
+        .discussion-questions li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+        }
+
+        .resources-section {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resources-section h3 {
+            font-family: 'STIX Two Text', serif;
+            font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+            font-weight: 600;
+            color: var(--color-on-surface);
+            margin-bottom: 1rem;
+        }
+
+        .resources-section p {
+            color: var(--color-on-surface-secondary);
+        }
+
+        .resources-section ul li {
+            color: var(--color-on-surface-secondary);
+        }
+
+        .resources-section a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .resources-section a:hover {
+            color: var(--color-accent);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-on-surface-secondary);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            margin-bottom: 2rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+
+        .toc-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 1rem;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .toc-row:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .rumi-container {
+                padding: 3rem 1rem;
+            }
+
+            .reading-group-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .week-card {
+                padding: 1.5rem;
+            }
+
+            .reading-group-details li strong {
+                display: block;
+                min-width: auto;
+                margin-bottom: 0.25rem;
+            }
+
+            .toc-row {
+                grid-template-columns: 1fr;
+                gap: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rumi-page">
+        <div class="rumi-container">
+            <a href="/" class="back-link">
+                ← Back to Home
+            </a>
+
+            <div class="rumi-header">
+                <h1 class="rumi-title">Rumi: A 12-Week Guided Reading Journey</h1>
+                <div class="rumi-subtitle">San Francisco Reading Group</div>
+                <p class="rumi-intro">
+                    A contemplative exploration of Jalal al-Din Rumi's life and poetry. Each week we read chronologically through Brad Gooch's biography <em>Rumi's Secret</em> alongside curated poems that mirror what Rumi was living through in that exact chapter of his life.
+                </p>
+            </div>
+
+            <div class="reading-group-section">
+                <h2 class="section-title">Join Our Reading Group</h2>
+                <div class="reading-group-content">
+                    <p>
+                        We're gathering an intimate reading community in San Francisco to walk through Rumi's extraordinary life together—from his childhood visions in Central Asia and his family's flight from the Mongols along the Silk Road, to his seismic meeting with Shams of Tabriz in Konya, the birth of the <em>Masnavi</em>, and his final "Wedding Night."
+                    </p>
+                    <p>
+                        This is not a lecture series or academic seminar. It's a space for slow reading, reading poems aloud, honest reflection, and genuine conversation about friendship, longing, grief, devotion, and what it means to wake up.
+                    </p>
+
+                    <div class="reading-group-details">
+                        <ul>
+                            <li><strong>Format:</strong> Weekly in-person meetings + WhatsApp group chat</li>
+                            <li><strong>Duration:</strong> 12 weeks (Monday, Jan 11 – Monday, Mar 29, 2027)</li>
+                            <li><strong>Meeting Day:</strong> Every Monday evening (exact time coordinated in WhatsApp)</li>
+                            <li><strong>Location:</strong> Hosted at Danny's house in San Francisco (address shared in the group chat)</li>
+                            <li><strong>Books:</strong> Two books total — <em>Rumi's Secret</em> + <em>The Essential Rumi</em> (both available free online or in print)</li>
+                            <li><strong>Reading Load:</strong> ~20–30 pages of biography + 4–6 mirrored poems per week</li>
+                            <li><strong>Commitment:</strong> Show up with curiosity, read slowly, engage authentically</li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        Every single reading is accessible both for free online and through two affordable print books. We'll read slowly, savor the poems aloud together, and treat the discussion questions as invitations rather than checklists.
+                    </p>
+
+                    <div style="background: var(--color-surface); border: 2px solid var(--color-primary); border-radius: var(--border-radius-md); padding: 2rem; margin-top: 2rem; text-align: center;">
+                        <p style="font-size: clamp(1.125rem, 1.2vw, 1.25rem); font-weight: 500; margin-bottom: 1rem; color: var(--color-on-surface);">
+                            <strong>Interested in joining?</strong>
+                        </p>
+                        <p style="margin-bottom: 1.5rem;">
+                            Join our <a href="https://chat.whatsapp.com/I3Y5pxUBJsf9D6bVpi6NNT?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" style="font-weight: 600; font-size: 1.0625rem;">WhatsApp group</a> to RSVP and get the address!
+                        </p>
+                        <a href="https://chat.whatsapp.com/I3Y5pxUBJsf9D6bVpi6NNT?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: var(--color-primary); color: var(--color-on-primary); padding: 1rem 2rem; border-radius: var(--border-radius-control); text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.3s ease;">
+                            Join the WhatsApp Group
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curriculum-section">
+                <h2 class="section-title">12-Week Curriculum</h2>
+
+                <div style="background: var(--color-surface-elevated); border: 1px solid var(--color-border); border-radius: var(--border-radius-md); padding: 2rem; margin-bottom: 3rem;">
+                    <h3 style="font-family: 'STIX Two Text', serif; font-size: clamp(1.25rem, 1.6vw, 1.5rem); font-weight: 600; color: var(--color-on-surface); margin-bottom: 1.5rem;">Journey Overview</h3>
+
+                    <div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 1 · Jan 11</span>
+                            <span style="color: var(--color-on-surface-secondary);">Prologue &amp; Ch. 1–2 — Vakhsh, Samarkand &amp; Childhood Visions</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 2 · Jan 18</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 3–4 — Exile on the Silk Road &amp; Mongol Fire</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 3 · Jan 25</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 5–6 — Konya, Ascetic Training &amp; the Young Scholar</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 4 · Feb 1</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 7 — The Lightning Strike: Meeting Shams of Tabriz</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 5 · Feb 8</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 8 — Jealousy &amp; the First Separation</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 6 · Feb 15</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 9 — Burning &amp; Finding Shams Within</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 7 · Feb 22</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 10 — Salah al-Din the Goldsmith &amp; the Whirling Dance</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 8 · Mar 1</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 11 — The Fall of Baghdad: Ruin &amp; Celebration</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 9 · Mar 8</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 12 — "Sing, Flute!": Husam al-Din &amp; the Birth of the <em>Masnavi</em></span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 10 · Mar 15</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 13 — Parables as Medicine: Teaching Stories of the <em>Masnavi</em></span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 11 · Mar 22</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 14 — The Religion of Love</span>
+                        </div>
+                        <div class="toc-row">
+                            <span style="color: var(--color-primary); font-weight: 600;">Week 12 · Mar 29</span>
+                            <span style="color: var(--color-on-surface-secondary);">Ch. 15 &amp; Afterword — Wedding Night &amp; Legacy</span>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 1.5rem; font-size: 0.9375rem; color: var(--color-on-surface-secondary); font-style: italic;">
+                        Each week pairs chapters from Brad Gooch's <em>Rumi's Secret</em> with poems from Coleman Barks's <em>The Essential Rumi</em> (cited by section and poem title so any print or online edition works seamlessly).
+                    </p>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 1 — Origins, Visions, and the Caravanserai</h3>
+                        <span class="week-date">Monday, Jan 11</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Prologue, Ch. 1 ("In a lightning flash from here to Vakhsh"), &amp; Ch. 2 ("Samarkand")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"The Guest House" <span class="poem-section-note">(Section 8: Being a Lover — echoing the Anatolian caravanserai from the Prologue)</span></li>
+                            <li>"Who Says Words with My Mouth?" <span class="poem-section-note">(Section 1: The Tavern)</span></li>
+                            <li>"Father Reason" &amp; "The Seed Market" <span class="poem-section-note">(Section 13: Recognizing Elegance)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>How did Rumi's father, Baha Valad, shape both his spiritual boldness and his inner restlessness?</li>
+                                <li>What does it mean to treat every inner state—joy, grief, shame—as an unexpected guest in a caravanserai?</li>
+                                <li>Where do our earliest childhood intuitions of wonder go as we grow older?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 2 — Exile on the Silk Road</h3>
+                        <span class="week-date">Monday, Jan 18</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 3 ("On the Silk Road") &amp; Ch. 4 ("Fire fell into the world")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"A Great Wagon" &amp; "Unfold Your Own Myth" <span class="poem-section-note">(Section 4: Spring Giddiness)</span></li>
+                            <li>"No Flag" <span class="poem-section-note">(Section 3: Emptiness and Silence)</span></li>
+                            <li>"Gamble everything..." &amp; "The Three Fish" <span class="poem-section-note">(Section 18: The Three Fish)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>How does being uprooted by war and exile become a lasting metaphor in Rumi's inner life?</li>
+                                <li>What does "unfolding your own myth" look like when the world around you is unstable?</li>
+                                <li>In "The Three Fish," when is leaving safety behind an act of wisdom rather than recklessness?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 3 — The Scholar in Konya</h3>
+                        <span class="week-date">Monday, Jan 25</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 5 ("Konya") &amp; Ch. 6 ("I kept hearing my own name")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"Two Kinds of Intelligence" <span class="poem-section-note">(Section 16: Rough Metaphors)</span></li>
+                            <li>"Fasting," "Wean Yourself," &amp; "Tending Two Shops" <span class="poem-section-note">(Section 6: Controlling the Desire-Body)</span></li>
+                            <li>"Quietness" &amp; "Sanai" <span class="poem-section-note">(Section 3: Emptiness and Silence)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>What is the difference between "acquired intelligence" and the inner spring Rumi describes?</li>
+                                <li>How did nine years of quiet discipline under Burhan al-Din prepare Rumi for what came next?</li>
+                                <li>Can study, structure, and respectability hold spiritual depth, or do they eventually have to crack open?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 4 — The Lightning Strike: Shams of Tabriz</h3>
+                        <span class="week-date">Monday, Feb 1</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 7 ("The face of the sun is Shams of Tabriz")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"A Community of the Spirit" &amp; "The New Rule" <span class="poem-section-note">(Section 1: The Tavern)</span></li>
+                            <li>"I Have Five Things to Say" &amp; "Be Melting Snow" <span class="poem-section-note">(Section 2: Bewilderment)</span></li>
+                            <li>"On Sohbet," "Talking in the Night," &amp; "The Force of Friendship" <span class="poem-section-note">(Section 7: Sohbet)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>Why did one encounter with a fierce wandering dervish overturn nearly forty years of Rumi's settled life?</li>
+                                <li>What is <em>sohbet</em> (mystical conversation)—and have you ever had a friendship that rewired how you see?</li>
+                                <li>Why does Rumi treat bewilderment, rather than certainty, as the threshold of real knowing?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 5 — Jealousy and the First Separation</h3>
+                        <span class="week-date">Monday, Feb 8</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 8 ("Separation")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>Section 5 (<em>Feeling Separation: Don't Come Near Me</em>): "On Separation," "Sometimes I Forget Completely," "The Diver's Clothes Lying Empty," "Red Shirt," "Don't let your throat tighten...," &amp; "Dissolver of Sugar"</li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>Why did Rumi's own students and family feel so threatened by his devotion to Shams?</li>
+                                <li>How does absence awaken a depth of longing—and poetry—that presence alone never did?</li>
+                                <li>What does it mean to "let yourself be silently drawn by the stronger pull of what you really love"?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 6 — Burning and Finding Shams Within</h3>
+                        <span class="week-date">Monday, Feb 15</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 9 ("I burned, I burned, I burned")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"The Sunrise Ruby," "The minute I heard my first love story...," &amp; "We are the mirror as well as the face..." <span class="poem-section-note">(Section 8: Being a Lover)</span></li>
+                            <li>"Gnats Inside the Wind," "Hallaj," &amp; "I am filled with You..." <span class="poem-section-note">(Section 11: Union)</span></li>
+                            <li>"Love Dogs" &amp; "Cry Out in Your Weakness" <span class="poem-section-note">(Section 14: The Howling Necessity)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>How did Rumi move from despairing over Shams's disappearance to realizing Shams lived inside him?</li>
+                                <li>What is the place of raw grief—the "howling necessity"—on a spiritual path?</li>
+                                <li>Why did Rumi sign his own poems with Shams's name instead of his own?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 7 — The Goldsmith and the Dance</h3>
+                        <span class="week-date">Monday, Feb 22</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 10 ("Last year in a red cloak . . . this year in blue")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"Saladin's Begging Bowl" <span class="poem-section-note">(Section 2: Bewilderment — written for Salah al-Din the goldsmith)</span></li>
+                            <li>"Where Everything Is Music" &amp; "All day and night, music..." <span class="poem-section-note">(Section 4: Spring Giddiness)</span></li>
+                            <li>"Omar and the Old Poet," "Chinese Art and Greek Art," &amp; "In your light I learn..." <span class="poem-section-note">(Section 10: Art as Flirtation with Surrender)</span></li>
+                            <li>Section 27 (<em>The Turn: Dance in Your Blood</em>): "On the Turn" and selected whirling poems</li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>How did Rumi's quieter bond with Salah al-Din, an illiterate goldsmith, contrast with the wildfire of Shams?</li>
+                                <li>What happens when ordinary rhythms—a hammer in a bazaar, music, movement—become meditation?</li>
+                                <li>In "Chinese Art and Greek Art," what does it mean to polish the mirror rather than paint more images?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 8 — The Fall of Baghdad: Ruin and Treasure</h3>
+                        <span class="week-date">Monday, Mar 1</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 11 ("The Fall of Baghdad")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"Who Makes These Changes?," "The Pickaxe," &amp; "Dervish at the Door" <span class="poem-section-note">(Section 9: The Pickaxe)</span></li>
+                            <li>"In Baghdad, Dreaming of Cairo: In Cairo, Dreaming of Baghdad" &amp; "Dying, Laughing" <span class="poem-section-note">(Section 20: In Baghdad, Dreaming of Cairo)</span></li>
+                            <li>"Dance, when you're broken open..." <span class="poem-section-note">(Section 27: The Turn)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>How did Rumi meet both historical catastrophe (the Mongol sack of Baghdad) and personal loss (Salah al-Din's death)?</li>
+                                <li>Why did Rumi insist on musicians and singers walking in front of Salah al-Din's funeral procession?</li>
+                                <li>What is the "treasure beneath the foundation" that only becomes visible when a structure breaks?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 9 — "Sing, Flute!": The Birth of the <em>Masnavi</em></h3>
+                        <span class="week-date">Monday, Mar 8</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 12 ("Sing, flute!")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"The Reed Flute's Song," "A Thirsty Fish," &amp; "Craftsmanship and Emptiness" <span class="poem-section-note">(Section 3: Emptiness and Silence)</span></li>
+                            <li>"The King and the Handmaiden and the Doctor" <span class="poem-section-note">(Section 21: Beginning and End — the opening story of the <em>Masnavi</em>)</span></li>
+                            <li>Optional comparison: <a href="https://www.dar-al-masnavi.org/n-I-0001.html" target="_blank" rel="noopener noreferrer">The Song of the Reed (direct Persian translation &amp; notes on Dar-al-Masnavi)</a></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>Why does Rumi open his six-volume spiritual epic with the lament of a cut reed flute?</li>
+                                <li>How did Husam al-Din draw a completely different kind of work out of Rumi than Shams or Salah al-Din?</li>
+                                <li>In "The King and the Handmaiden," why does real healing require looking beneath the surface symptom?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 10 — Parables as Medicine</h3>
+                        <span class="week-date">Monday, Mar 15</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 13 ("A nightingale flew away, then returned")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"Chickpea to Cook" &amp; "The Mouse and the Camel" <span class="poem-section-note">(Section 12: The Sheikh)</span></li>
+                            <li>"Moses and the Shepherd" &amp; "Story Water" <span class="poem-section-note">(Section 15: Teaching Stories)</span></li>
+                            <li>"Elephant in the Dark" <span class="poem-section-note">(Section 23: Being Woven)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>Why does Rumi turn so often to humor, earthy fables, and everyday absurdity in his mature teachings?</li>
+                                <li>In "Moses and the Shepherd," what is God defending about the shepherd's clumsy, heartfelt prayer?</li>
+                                <li>Which of these teaching stories felt like it was aimed directly at you?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 11 — The Religion of Love</h3>
+                        <span class="week-date">Monday, Mar 22</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 14 ("The Religion of Love")</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a>):</div>
+                        <ul class="reading-list">
+                            <li>"Only Breath" <span class="poem-section-note">(Section 3: Emptiness and Silence)</span></li>
+                            <li>"Out beyond ideas of wrongdoing..." &amp; "Spring Is Christ" <span class="poem-section-note">(Section 4: Spring Giddiness)</span></li>
+                            <li>"Jesus on the Lean Donkey" &amp; "Christ is the population..." <span class="poem-section-note">(Section 19: Jesus Poems)</span></li>
+                            <li>"Of Being Woven" <span class="poem-section-note">(Section 23: Being Woven)</span> &amp; "This We Have Now" <span class="poem-section-note">(Section 25: Majesty)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>How was Rumi simultaneously deeply rooted in Islam and radically open to Christians, Jews, and seekers across Konya?</li>
+                                <li>What is gained—and what is lost—when modern English versions soften Rumi's religious context?</li>
+                                <li>What does a "religion of love" look like as a lived practice rather than an abstract slogan?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-card">
+                    <div class="week-header">
+                        <h3 class="week-title">Week 12 — Wedding Night and Legacy</h3>
+                        <span class="week-date">Monday, Mar 29</span>
+                    </div>
+                    <div class="week-content">
+                        <div class="reading-type">Biography:</div>
+                        <ul class="reading-list">
+                            <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em></a> — Ch. 15 ("Wedding Night") &amp; Afterword</li>
+                        </ul>
+
+                        <div class="reading-type">Mirrored Poems (<a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em></a> &amp; Online Companion):</div>
+                        <ul class="reading-list">
+                            <li><a href="https://pioneerworks.org/broadcast/rumi-death-poems-haleh-liza-gafori" target="_blank" rel="noopener noreferrer">"On the day I die" ("Don't Come to My Grave Without a Drum")</a> <span class="poem-section-note">— translated from the Persian by Haleh Liza Gafori</span></li>
+                            <li>"A Dove in the Eaves," "Birdsong from Inside the Egg," &amp; "Say I Am You" <span class="poem-section-note">(Section 26: Evolutionary Intelligence)</span></li>
+                            <li>"The Three Brothers and the Chinese Princess" <span class="poem-section-note">(Section 21: Beginning and End — the unfinished final story of the <em>Masnavi</em>)</span></li>
+                        </ul>
+
+                        <div class="discussion-questions">
+                            <div class="reading-type">Discussion:</div>
+                            <ul>
+                                <li>Why did Rumi call the night of his death his "Wedding Night" (<em>Shab-e Arus</em>)?</li>
+                                <li>Why do you think Rumi left the final story of the <em>Masnavi</em> unfinished?</li>
+                                <li>Looking back across all twelve weeks, which chapter of Rumi's life—or which single poem—stays with you most?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resources-section">
+                <h3>How to Access the Readings</h3>
+                <p style="margin-bottom: 1rem; color: var(--color-on-surface-secondary); line-height: 1.7;">
+                    Weekly reading averages 20–30 pages of biography plus 4–6 poems. Everything in the curriculum comes from just two books—both available free online or as affordable print editions.
+                </p>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <div class="reading-type">Free Online Texts:</div>
+                    <ul class="reading-list">
+                        <li>Brad Gooch, <a href="https://archive.org/details/RumiSecret" target="_blank" rel="noopener noreferrer"><em>Rumi's Secret</em> on Internet Archive</a> (<a href="https://archive.org/download/RumiSecret/Rumi%20Secret.pdf" target="_blank" rel="noopener noreferrer">direct PDF</a>)</li>
+                        <li>Coleman Barks, <a href="https://littlethingsaboutmeeh.wordpress.com/wp-content/uploads/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener noreferrer"><em>The Essential Rumi</em> (PDF)</a> · also borrowable on <a href="https://archive.org/details/essentialrumi0000jala" target="_blank" rel="noopener noreferrer">Internet Archive</a></li>
+                        <li><a href="https://www.dar-al-masnavi.org/" target="_blank" rel="noopener noreferrer">Dar-al-Masnavi</a> — faithful, scholarly direct-from-Persian translations by Ibrahim Gamard for side-by-side comparison</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="reading-type">Recommended Print Editions (2 Books Total):</div>
+                    <ul class="reading-list">
+                        <li><em>Rumi's Secret: The Life of the Sufi Poet of Love</em> by Brad Gooch (Harper Perennial)</li>
+                        <li><em>The Essential Rumi</em> (New Expanded Edition or original edition) translated by Coleman Barks — every assigned poem in this course is cited by section and poem title so any edition works seamlessly</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem; color: var(--color-on-surface-secondary); font-size: 0.9375rem; line-height: 1.7;">
+                        <strong>A note on translations:</strong> Coleman Barks's <em>The Essential Rumi</em> gives us one accessible, lyrical book covering both Rumi's lyric odes and <em>Masnavi</em> teaching stories, though Barks works from earlier English translations rather than Persian directly. If you'd like an optional direct-from-Persian companion alongside it, Haleh Liza Gafori's <em>Gold</em> (NYRB Classics) and Jawid Mojaddedi's <em>The Masnavi</em> (Oxford World's Classics) are wonderful.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
