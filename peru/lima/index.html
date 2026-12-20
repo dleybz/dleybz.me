@@ -7,10 +7,10 @@
     <meta name="description" content="Travel notes and recommendations for Lima, Peru: Miraflores vs. Barranco, parks, Huaca Pucllana, beaches, ceviche, anticuchos, and bars.">
     <meta property="og:title" content="Lima">
     <meta property="og:description" content="Work-in-progress travel notes and recommendations for Lima, Peru.">
-    <meta property="og:image" content="https://dleybz.me/peru/lima/images/lima-map.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="shortcut icon" href="/images/d.ico">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:ital,wght@0,400;0,500;1,400&family=STIX+Two+Text:ital,wght@0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <link rel="stylesheet" href="/static/css/main.84f0df28.css">
     <style>
         body {
@@ -129,16 +129,59 @@
             text-decoration-color: #a8c1dc;
         }
 
-        .post-figure {
+        .map-wrapper {
             margin: 1.75rem 0 2rem;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--color-border, #2a2a2a);
+            background: #12161c;
         }
 
-        .post-figure img {
+        #lima-map {
             width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 6px;
-            border: 1px solid var(--color-border, #2a2a2a);
+            height: 460px;
+            background: #12161c;
+        }
+
+        .map-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.4rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--color-border, #2a2a2a);
+            font-family: "Inter", sans-serif;
+            font-size: 0.8rem;
+            color: #b5bcc4;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-dot.sight { background: #7f97b1; }
+        .legend-dot.food { background: #d8a96b; }
+        .legend-dot.stay { background: #78b388; }
+
+        .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+            background: #181b20 !important;
+            color: #f4f5f7 !important;
+            border: 1px solid #2e343d;
+            font-family: "Inter", sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .leaflet-popup-content a {
+            color: #89a8c9;
         }
 
         .post-disclaimer {
@@ -191,9 +234,15 @@
                 <p class="post-subtitle">This page is still a work in progress and will be completed after I return to Lima a second time.</p>
             </header>
 
-            <figure class="post-figure">
-                <img src="images/lima-map.jpg" alt="Map of Lima recommendations across San Isidro, Miraflores, and Barranco">
-            </figure>
+            <div class="map-wrapper">
+                <div id="lima-map" aria-label="Interactive map of Lima recommendations"></div>
+                <div class="map-legend">
+                    <span class="legend-item"><span class="legend-dot sight"></span> Parks &amp; Sights</span>
+                    <span class="legend-item"><span class="legend-dot food"></span> Food &amp; Drink</span>
+                    <span class="legend-item"><span class="legend-dot stay"></span> Stay</span>
+                    <span class="legend-item" style="margin-left:auto;color:#7e8792;">Click any pin for details</span>
+                </div>
+            </div>
 
             <div class="post-content">
                 <h2>Where to Stay</h2>
@@ -242,5 +291,63 @@
             </footer>
         </article>
     </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+        (function () {
+            const map = L.map("lima-map", {
+                scrollWheelZoom: false
+            }).setView([-12.125, -77.029], 13);
+
+            L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+                attribution: "&copy; OpenStreetMap &copy; CARTO",
+                subdomains: "abcd",
+                maxZoom: 19
+            }).addTo(map);
+
+            const colors = { sight: "#7f97b1", food: "#d8a96b", stay: "#78b388" };
+
+            // Verified coordinates (OpenStreetMap Nominatim)
+            const places = [
+                // Parks & Sights
+                { name: "Bosque El Olivar", cat: "sight", coords: [-12.10120, -77.03476], note: "Ancient olive orchard park (San Isidro)", url: "https://www.google.com/maps/search/?api=1&query=Parque+El+Olivar+San+Isidro+Lima+Peru" },
+                { name: "Huaca Pucllana", cat: "sight", coords: [-12.11149, -77.03395], note: "Pre-Inca pyramid site (Miraflores)", url: "https://www.google.com/maps/search/?api=1&query=Huaca+Pucllana+Miraflores+Lima+Peru" },
+                { name: "Mercado Indio", cat: "sight", coords: [-12.11512, -77.02819], note: "Souvenirs & stuff to bring home", url: "https://maps.app.goo.gl/fXYytLpzcJF1L2cq7?g_st=ic" },
+                { name: "Parque Kennedy", cat: "sight", coords: [-12.12178, -77.03042], note: "Cats, public life, partner dancing", url: "https://www.google.com/maps/search/?api=1&query=Parque+Kennedy+Miraflores+Lima+Peru" },
+                { name: "Miraflores Beach (Playa Waikiki)", cat: "sight", coords: [-12.12734, -77.03779], note: "Large smooth stones, popular for surfing", url: "https://www.google.com/maps/search/?api=1&query=Playa+Waikiki+Miraflores+Lima+Peru" },
+                { name: "Parque Municipal de Barranco", cat: "sight", coords: [-12.14948, -77.02120], note: "Center of public life in Barranco", url: "https://www.google.com/maps/search/?api=1&query=Parque+Municipal+de+Barranco+Lima+Peru" },
+                { name: "Parque Federico Villarreal", cat: "sight", coords: [-12.14871, -77.02236], note: "Barranco park by Bajada de Baños", url: "https://www.google.com/maps/search/?api=1&query=Parque+Federico+Villarreal+Barranco+Lima+Peru" },
+                { name: "Barranco Beach (Playa Los Yuyos)", cat: "sight", coords: [-12.15322, -77.02495], note: "Calmer water for swimming", url: "https://www.google.com/maps/search/?api=1&query=Playa+Los+Yuyos+Barranco+Lima+Peru" },
+
+                // Stay
+                { name: "Viajero Miraflores", cat: "stay", coords: [-12.12220, -77.03215], note: "Great AC & spacious rooms", url: "https://www.viajerohostels.com/en/destinations/peru/viajero-lima-miraflores-hostel" },
+
+                // Food & Drink
+                { name: "Chifa Hou Wha", cat: "food", coords: [-12.10837, -77.02689], note: "Chinese-Peruvian (consider a reservation)", url: "https://www.google.com/maps/search/?api=1&query=Chifa+Hou+Wha+Calle+Carlos+Tenaud+490+Miraflores+Lima+Peru" },
+                { name: "Siete Sopas", cat: "food", coords: [-12.11345, -77.02877], note: "Chicken noodle soup & ají de gallina", url: "https://www.google.com/maps/search/?api=1&query=Siete+Sopas+Av+Petit+Thouars+5541+Miraflores+Lima+Peru" },
+                { name: "Panchita", cat: "food", coords: [-12.11776, -77.03120], note: "Beef heart / anticuchos (fancy, still not pricey)", url: "https://maps.app.goo.gl/VLTDsfvC18Fxqxh86?g_st=ic" },
+                { name: "Ceviche House", cat: "food", coords: [-12.11828, -77.02764], note: "Incredible ceviche mixto picante", url: "https://www.google.com/maps/search/?api=1&query=Ceviche+House+Calle+Narciso+de+la+Colina+184+Miraflores+Lima+Peru" },
+                { name: "La Lucha Sanguchería", cat: "food", coords: [-12.12076, -77.03029], note: "Get the lechón, fried potatoes & chicha morada", url: "https://www.google.com/maps/search/?api=1&query=La+Lucha+Sangucheria+Criolla+Av+Diagonal+308+Miraflores+Lima+Peru" },
+                { name: "El Pan de la Chola", cat: "food", coords: [-12.12346, -77.02797], note: "Cute bakery in Miraflores", url: "https://maps.app.goo.gl/hUBXzV8BcJAFx9PMA?g_st=ic" },
+                { name: "Ayahuasca", cat: "food", coords: [-12.14713, -77.02211], note: "Wild old mansion bar in Barranco", url: "https://www.google.com/maps/search/?api=1&query=Ayahuasca+Restobar+Av+San+Martin+130+Barranco+Lima+Peru" },
+                { name: "El Tío Mario", cat: "food", coords: [-12.14931, -77.02236], note: "Beef heart / anticuchos (casual vibe)", url: "https://maps.google.com?q=El%20Tio%20Mario%20frente,%20Jr.Zepita%20214,%20Barranco%2015064,%20Peru&ftid=0x9105b7ed83eb9ee7:0x7868bc183d5a97f3" }
+            ];
+
+            const bounds = [];
+            places.forEach(p => {
+                bounds.push(p.coords);
+                const m = L.circleMarker(p.coords, {
+                    radius: 7,
+                    fillColor: colors[p.cat],
+                    color: "#0f0f0f",
+                    weight: 2,
+                    fillOpacity: 0.95
+                }).addTo(map);
+                m.bindPopup(`<strong>${p.name}</strong><br>${p.note}<br><a href="${p.url}" target="_blank" rel="noopener noreferrer">Open in Maps &rarr;</a>`);
+                m.bindTooltip(p.name, { direction: "top", offset: [0, -6] });
+            });
+
+            map.fitBounds(bounds, { padding: [30, 30] });
+        })();
+    </script>
 </body>
 </html>
