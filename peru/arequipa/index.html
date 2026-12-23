@@ -178,13 +178,25 @@
             margin: 0;
         }
 
-        .photo-pair img {
+        .photo-pair img,
+        .photo-pair video {
             width: 100%;
             aspect-ratio: 3 / 4;
             object-fit: cover;
             display: block;
             border-radius: 6px;
             border: 1px solid var(--color-border, #2a2a2a);
+            background: #000;
+        }
+
+        .post-figure video {
+            width: 100%;
+            max-height: 36rem;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+            border: 1px solid var(--color-border, #2a2a2a);
+            background: #000;
         }
 
         .photo-pair figcaption {
@@ -265,9 +277,37 @@
                 <h2>Colca Canyon</h2>
                 <ul>
                     <li><strong>The tour:</strong> Bit of an expedition. I paid <strong>$60 all-inclusive</strong> with <a href="https://www.peruadventurestours.com/" target="_blank" rel="noopener noreferrer">Peru Adventure Tours</a> (pickup, breakfast, lunch, entry ticket, and an hour at the thermal baths). Made the most sense since I was the only one in my group going. Food wasn't amazing value (par for the course on these tours), though the trip itself was super fun.</li>
-                    <li><strong>Brutal early start:</strong> Pickup is at 2 or 3am from Arequipa for a ~3-hour drive via Chivay (not really an obvious place to stay out there). Condors fly between 7am and 9am, so you have to get out early. You can also hire a driver or rent a car (requires an International Driver's Permit in Peru).</li>
-                    <li><strong>The valley &amp; condors:</strong> Completely gorgeous: a mix of very arid and very verdant terrain enclosed by mountains all around. Seeing condors glide through the canyon is a super unique experience. Best time is South American winter (South American summer is hatching season, so fewer are out), though it's still worth doing: I still saw three condors in summer.</li>
-                    <li><strong>Aguas termales (hot springs):</strong> Natural hot springs piped into baths right on a river. The river itself is kind of gross (no swimming, though people kayak on it), so I just hung out in the hot springs for an hour. Really pleasant, and I got to chat with a bunch of Peruvians there.</li>
+                    <li>
+                        <strong>Brutal early start &amp; the drive:</strong> Pickup is at 2 or 3am from Arequipa for a ~3-hour drive via Chivay (not really an obvious place to stay out there). Condors fly between 7am and 9am, so you have to get out early. On the drive, you can see llamas and alpacas right on the side of the road. You can also hire a driver or rent a car (requires an International Driver's Permit in Peru).
+                        <figure class="post-figure portrait">
+                            <img src="images/colca-alpacas.jpg" alt="Alpacas grazing on the side of the road on the drive to Colca Canyon" loading="lazy">
+                            <figcaption>Alpacas on the side of the road along the drive.</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <strong>The valley &amp; condors:</strong> Completely gorgeous: a mix of very arid and very verdant terrain enclosed by mountains all around. Seeing condors glide through the canyon is a super unique experience. Best time is South American winter (South American summer is hatching season, so fewer are out), though it's still worth doing: I still saw three condors in summer.
+                        <div class="photo-pair">
+                            <figure>
+                                <video controls playsinline preload="metadata" poster="images/colca-valley-poster.jpg">
+                                    <source src="videos/colca-valley.mp4" type="video/mp4">
+                                </video>
+                                <figcaption>Colca Valley.</figcaption>
+                            </figure>
+                            <figure>
+                                <video controls playsinline preload="metadata" poster="images/colca-condor-poster.jpg">
+                                    <source src="videos/colca-condor.mp4" type="video/mp4">
+                                </video>
+                                <figcaption>Condor overhead.</figcaption>
+                            </figure>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Aguas termales (hot springs):</strong> Natural hot springs piped into baths right on a river. The river itself is kind of gross (no swimming, though people kayak on it), so I just hung out in the hot springs for an hour. Really pleasant, and I got to chat with a bunch of Peruvians there.
+                        <figure class="post-figure portrait">
+                            <img src="images/colca-hot-springs.jpg" alt="Sitting by the riverfront thermal baths in Colca Canyon with kayakers below" loading="lazy">
+                            <figcaption>Aguas termales overlooking the river.</figcaption>
+                        </figure>
+                    </li>
                 </ul>
 
                 <h2>Where I Stayed</h2>
