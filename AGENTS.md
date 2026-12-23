@@ -2,6 +2,7 @@
 
 ## Deployment
 Whenever you make any updates to this repository, **always commit and push** them to `origin/master` automatically so GitHub Pages deploys them right away.
+After pushing any webpage change, **verify that the live `https://dleybz.me/...` page actually reflects the update** (using `curl` + `schedule` if GitHub Pages is still building) before telling the user you're done.
 Whenever you create or update a page, include a direct link to the live page URL (`https://dleybz.me/...`) in your reply rather than only linking the local HTML file.
 
 ## Maps & Geographic Accuracy
